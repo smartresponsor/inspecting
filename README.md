@@ -46,3 +46,24 @@ provenance. It never executes consumer code or invokes Gating. The legacy
 Gating detector remains until destination qualification and coordinated cutover.
 
 Run: `php bin/inspecting inspect . --analyzer=php-executable-responsibility`.
+
+
+## Tooling architecture inspection
+
+Independent analyzers: php-tooling, python-tooling, typescript-tooling,
+javascript-tooling. Each reports reusable types under repository-root
+tool/tools/script/scripts as advisory findings, not runtime violations.
+PHP retains the legacy namespaced text heuristic and stub exclusions;
+Python uses isolated AST; TS/JS use independent scanners with an
+Inspecting-owned TypeScript parser (5.9.3). No target code executes.
+Install the parser explicitly before selected TS/JS inspection:
+
+```sh
+npm ci --prefix src/Parser/JavaScript --ignore-scripts --no-audit --no-fund
+```
+
+Python 3 and Node >=22 are required for their corresponding source
+inspection when selected files exist. Missing parser, malformed Python
+or ECMAScript source or invalid inventory is an analyzer failure, not a
+clean report. Findings are candidates only: no runtime dependency graph
+or function-only runtime classification is claimed. No Gating runtime dependency.
