@@ -105,3 +105,5 @@ conditions or intentional long-term support. Missing or empty src is
 allowed; invalid inventory and unreadable or oversized candidate source
 produce analyzer failures. No target source is executed. This is the
 legacy PHP contour only, not a cross-language lifecycle contract.
+
+See [Industry quality review guidance](INDUSTRY_QUALITY_GUIDANCE.md) for the owner-classified former Canon012/014/015/016 topics. These are Inspecting quality concerns, not active platform Canons. Existing analyzers and limitations are unchanged.
