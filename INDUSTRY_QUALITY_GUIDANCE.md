@@ -123,3 +123,14 @@ invalid evidence produces an incomplete-evidence finding rather than an
 invented coverage percentage. Explicit non-applicability is separate.
 Targets and high-debt labels are review/remediation guidance. Test execution,
 formatting and mandatory tooling contracts remain independent concerns.
+
+
+## Stack quality configuration (historical Canon029/034/035/039/041)
+
+- php-quality-tooling: declared PHP-CS-Fixer and PHPStan development dependencies, repository configurations and Composer execution paths.
+- gitignore-baseline: recognized stack-generated and local noise categories, including Node dependencies when package.json exists. Missing .gitignore is a high-severity finding. Comments and negated lines do not count; substring candidates do not establish effective Git ignore behavior or prove generated files are untracked.
+- symfony-container-reuse: normal requests should reuse the stable compiled container. Review known invalidation tokens, dev/debug kernel construction, request/time-dependent cache identity and custom container class overrides. Scan src/, public/ and an existing app/Kernel.php; maintenance tooling is outside this contour. Text candidates do not prove request-path execution. A separately controlled two-request probe can validate actual reuse.
+- php-test-tooling: PHPUnit dev dependency, repository config, explicit src coverage population, inclusion of uncovered files, branch/path instrumentation and persistent text summary.
+- behavioral-ui-test-tooling: Symfony application-test capabilities (packed or unpacked), Panther, local Playwright and execution configuration. Headless Enveloping exception preserved.
+
+These analyzers inspect declarations and recognized source patterns, not actual successful tool execution. Missing or invalid configurations are review/incomplete evidence findings rather than architecture violations. Native test/format/static analysis scripts continue to run independently; removing a Canon does not remove those scripts.
