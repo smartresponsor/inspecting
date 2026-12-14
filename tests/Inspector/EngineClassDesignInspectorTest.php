@@ -15,10 +15,10 @@ final class EngineClassDesignInspectorTest extends TestCase
         $inspector = new EngineClassDesignInspector();
         foreach ([8 => null, 9 => 'medium', 12 => 'high'] as $count => $severity) {
             $parameters = implode(', ', array_map(
-                static fn (int $index): string => 'Dependency $dependency'.$index,
+                static fn(int $index): string => 'Dependency $dependency' . $index,
                 range(1, $count),
             ));
-            $class = $this->parseClass('class Example { public function __construct('.$parameters.') {} }');
+            $class = $this->parseClass('class Example { public function __construct(' . $parameters . ') {} }');
             $findings = $inspector->inspectClass($class, 'fixture.php');
             if (null === $severity) {
                 self::assertSame([], $findings);
@@ -34,15 +34,15 @@ final class EngineClassDesignInspectorTest extends TestCase
     {
         foreach ([15, 16] as $count) {
             $methods = implode(' ', array_map(
-                static fn (int $index): string => 'public function method'.$index.'(): void {}',
+                static fn(int $index): string => 'public function method' . $index . '(): void {}',
                 range(1, $count),
             ));
             $findings = (new EngineClassDesignInspector())->inspectClass(
-                $this->parseClass('class Example { '.$methods.' }'),
+                $this->parseClass('class Example { ' . $methods . ' }'),
                 'fixture.php',
             );
             self::assertSame($count === 16 ? ['smell.large-public-api'] : [], array_map(
-                static fn ($finding): string => $finding->rule,
+                static fn($finding): string => $finding->rule,
                 $findings,
             ));
         }
@@ -52,15 +52,15 @@ final class EngineClassDesignInspectorTest extends TestCase
     {
         foreach ([10, 11] as $count) {
             $methods = implode(' ', array_map(
-                static fn (int $index): string => 'public function method'.$index.'(): void;',
+                static fn(int $index): string => 'public function method' . $index . '(): void;',
                 range(1, $count),
             ));
-            $nodes = (new ParserFactory())->createForNewestSupportedVersion()->parse('' . '<?php interface Example { '.$methods.' }');
+            $nodes = (new ParserFactory())->createForNewestSupportedVersion()->parse('' . '<?php interface Example { ' . $methods . ' }');
             self::assertNotNull($nodes);
             self::assertInstanceOf(\PhpParser\Node\Stmt\Interface_::class, $nodes[0]);
             $findings = (new EngineClassDesignInspector())->inspectInterface($nodes[0], 'fixture.php');
             self::assertSame($count === 11 ? ['solid.isp.oversized-interface'] : [], array_map(
-                static fn ($finding): string => $finding->rule,
+                static fn($finding): string => $finding->rule,
                 $findings,
             ));
         }
@@ -85,7 +85,7 @@ final class EngineClassDesignInspectorTest extends TestCase
                 'fixture.php',
             );
             self::assertSame($lineCount === 401 ? ['smell.large-class'] : [], array_map(
-                static fn ($finding): string => $finding->rule,
+                static fn($finding): string => $finding->rule,
                 $findings,
             ));
         }
@@ -145,7 +145,7 @@ final class EngineClassDesignInspectorTest extends TestCase
 
     private function parseClass(string $source): \PhpParser\Node\Stmt\Class_
     {
-        $nodes = (new ParserFactory())->createForNewestSupportedVersion()->parse('<?php '.$source);
+        $nodes = (new ParserFactory())->createForNewestSupportedVersion()->parse('<?php ' . $source);
         self::assertNotNull($nodes);
         self::assertInstanceOf(\PhpParser\Node\Stmt\Class_::class, $nodes[0]);
         return $nodes[0];

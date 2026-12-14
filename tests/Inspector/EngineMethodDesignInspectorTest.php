@@ -24,7 +24,7 @@ final class EngineMethodDesignInspectorTest extends TestCase
     {
         foreach ([14 => null, 15 => 'medium', 24 => 'high'] as $branches => $severity) {
             $body = str_repeat('if ($value) {} ', $branches);
-            $method = $this->parseMethod('public function run(bool $value): void {'.$body.'}');
+            $method = $this->parseMethod('public function run(bool $value): void {' . $body . '}');
             $result = (new EngineMethodDesignInspector())->inspect('Example', $method, 'fixture.php');
             self::assertSame($branches + 1, $result['complexity']);
             $findings = $result['findings'];
@@ -41,10 +41,10 @@ final class EngineMethodDesignInspectorTest extends TestCase
     {
         $body = 'if ($item instanceof First) {} if ($item instanceof Second) {} if ($other instanceof Third) {}';
         $inspector = new EngineMethodDesignInspector();
-        $method = $this->parseMethod('public function run(object $item, object $other): void {'.$body.'}');
+        $method = $this->parseMethod('public function run(object $item, object $other): void {' . $body . '}');
         self::assertSame([], $this->rules($inspector->inspect('Example', $method, 'fixture.php')['findings']));
 
-        $method = $this->parseMethod('public function run(object $item): void {'.$body.' if ($item instanceof Third) {} }');
+        $method = $this->parseMethod('public function run(object $item): void {' . $body . ' if ($item instanceof Third) {} }');
         $findings = $inspector->inspect('Example', $method, 'fixture.php')['findings'];
         self::assertSame(['solid.ocp.repeated-type-dispatch'], $this->rules($findings));
         self::assertSame(3, $findings[0]->evidence['instanceofCount']);
@@ -93,12 +93,12 @@ final class EngineMethodDesignInspectorTest extends TestCase
      */
     private function rules(array $findings): array
     {
-        return array_map(static fn ($finding): string => $finding->rule, $findings);
+        return array_map(static fn($finding): string => $finding->rule, $findings);
     }
 
     private function parseMethod(string $source): ClassMethod
     {
-        $nodes = (new ParserFactory())->createForNewestSupportedVersion()->parse('<?php class Example { '.$source.' }');
+        $nodes = (new ParserFactory())->createForNewestSupportedVersion()->parse('<?php class Example { ' . $source . ' }');
         self::assertNotNull($nodes);
         self::assertInstanceOf(\PhpParser\Node\Stmt\Class_::class, $nodes[0]);
         $method = $nodes[0]->getMethod('run');

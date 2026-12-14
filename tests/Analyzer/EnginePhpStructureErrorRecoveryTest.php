@@ -14,9 +14,9 @@ final class EnginePhpStructureErrorRecoveryTest extends TestCase
     {
         $root = $this->fixture();
         try {
-            self::assertNotFalse(file_put_contents($root.'/src/Broken.php', '<?php class Broken { public function run( }'));
-            self::assertNotFalse(file_put_contents($root.'/src/Valid.php', '<?php namespace Example; interface Contract { public function run(): void; } class Valid implements Contract { public function run(): void {} }'));
-            self::assertNotFalse(file_put_contents($root.'/src/ignored.txt', 'not PHP'));
+            self::assertNotFalse(file_put_contents($root . '/src/Broken.php', '<?php class Broken { public function run( }'));
+            self::assertNotFalse(file_put_contents($root . '/src/Valid.php', '<?php namespace Example; interface Contract { public function run(): void; } class Valid implements Contract { public function run(): void {} }'));
+            self::assertNotFalse(file_put_contents($root . '/src/ignored.txt', 'not PHP'));
             $result = (new EnginePhpStructureAnalyzer())->inspect($root);
             self::assertSame('php-structure', $result->analyzer);
             self::assertSame(2, $result->metrics['files']);
@@ -40,7 +40,7 @@ final class EnginePhpStructureErrorRecoveryTest extends TestCase
             $empty = (new EnginePhpStructureAnalyzer())->inspect($root);
             self::assertSame(0, $empty->metrics['files']);
             self::assertSame(0, $empty->metrics['classes']);
-            rmdir($root.'/src');
+            rmdir($root . '/src');
             $this->expectException(EngineAnalyzerUnavailable::class);
             (new EnginePhpStructureAnalyzer())->inspect($root);
         } finally {
@@ -50,18 +50,18 @@ final class EnginePhpStructureErrorRecoveryTest extends TestCase
 
     private function fixture(): string
     {
-        $root = sys_get_temp_dir().'/inspecting-parse-recovery-'.bin2hex(random_bytes(8));
-        self::assertTrue(mkdir($root.'/src', 0775, true));
+        $root = sys_get_temp_dir() . '/inspecting-parse-recovery-' . bin2hex(random_bytes(8));
+        self::assertTrue(mkdir($root . '/src', 0775, true));
         return $root;
     }
 
     private function cleanup(string $root): void
     {
-        if (is_dir($root.'/src')) {
-            foreach (glob($root.'/src/*') ?: [] as $file) {
+        if (is_dir($root . '/src')) {
+            foreach (glob($root . '/src/*') ?: [] as $file) {
                 unlink($file);
             }
-            rmdir($root.'/src');
+            rmdir($root . '/src');
         }
         rmdir($root);
     }

@@ -26,7 +26,7 @@ final class EngineReportWritersTest extends TestCase
                 analyzerFailures: ['other' => 'unavailable'],
             );
             $writer = new EngineReportWriter();
-            $path = $root.'/nested/report.json';
+            $path = $root . '/nested/report.json';
             self::assertSame($path, $writer->write($report, $path));
             self::assertFileExists($path);
             $contents = file_get_contents($path);
@@ -52,7 +52,7 @@ final class EngineReportWritersTest extends TestCase
             $default = $writer->defaultPath($root, 'engine:semgrep/rules', $stamp);
             self::assertStringContainsString('20260102-030405-123456-engine-semgrep-rules.json', $default);
 
-            $path = $root.'/raw/deep/data.json';
+            $path = $root . '/raw/deep/data.json';
             $payload = "{\"raw\":true}\n";
             self::assertSame($path, $writer->write($root, 'semgrep', $payload, $path, $stamp));
             self::assertSame($payload, file_get_contents($path));
@@ -75,10 +75,10 @@ final class EngineReportWritersTest extends TestCase
             $now = new \DateTimeImmutable();
             $report = new EngineInspectionReport($root, $now, $now, [], []);
             foreach ([
-                static fn (): string => (new EngineRawReportWriter())->write($root, 'semgrep', '{}', $root),
-                static fn (): string => (new EngineReportWriter())->write($report, $root),
+                static fn(): string => (new EngineRawReportWriter())->write($root, 'semgrep', '{}', $root),
+                static fn(): string => (new EngineReportWriter())->write($report, $root),
             ] as $write) {
-                set_error_handler(static fn (): bool => true, E_WARNING);
+                set_error_handler(static fn(): bool => true, E_WARNING);
                 try {
                     try {
                         $write();
@@ -97,7 +97,7 @@ final class EngineReportWritersTest extends TestCase
 
     private function fixtureDirectory(): string
     {
-        $path = sys_get_temp_dir().'/inspecting-writer-'.bin2hex(random_bytes(8));
+        $path = sys_get_temp_dir() . '/inspecting-writer-' . bin2hex(random_bytes(8));
         self::assertTrue(mkdir($path, 0775, true));
 
         return $path;
