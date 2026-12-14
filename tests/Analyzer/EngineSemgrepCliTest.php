@@ -89,7 +89,7 @@ final class EngineSemgrepCliTest extends TestCase
     {
         $root = $this->fixture();
         try {
-            self::assertNotFalse(file_put_contents($root.'/scan', "<?php echo '{invalid-json';"));
+            self::assertNotFalse(file_put_contents($root . '/scan', "<?php echo '{invalid-json';"));
             $this->expectException(\JsonException::class);
             $this->analyzer($root)->inspect($root);
         } finally {
@@ -101,7 +101,7 @@ final class EngineSemgrepCliTest extends TestCase
     {
         $root = $this->fixture();
         try {
-            self::assertNotFalse(file_put_contents($root.'/scan', "<?php echo 'null';"));
+            self::assertNotFalse(file_put_contents($root . '/scan', "<?php echo 'null';"));
             $this->expectException(\UnexpectedValueException::class);
             $this->expectExceptionMessage('Semgrep JSON output must decode to an object');
             $this->analyzer($root)->inspect($root);
@@ -116,24 +116,24 @@ final class EngineSemgrepCliTest extends TestCase
         try {
             $this->expectException(\App\Inspecting\Exception\EngineAnalyzerUnavailable::class);
             $this->expectExceptionMessage('Semgrep executable is not available.');
-            (new EngineSemgrepAnalyzer(binary: $root.'/missing-semgrep', config: $root.'/rules.yml'))->inspect($root);
+            (new EngineSemgrepAnalyzer(binary: $root . '/missing-semgrep', config: $root . '/rules.yml'))->inspect($root);
         } finally {
-            unlink($root.'/rules.yml');
-            rmdir($root.'/src');
+            unlink($root . '/rules.yml');
+            rmdir($root . '/src');
             rmdir($root);
         }
     }
 
     private function analyzer(string $root): EngineSemgrepAnalyzer
     {
-        return new EngineSemgrepAnalyzer(binary: PHP_BINARY, config: $root.'/rules.yml');
+        return new EngineSemgrepAnalyzer(binary: PHP_BINARY, config: $root . '/rules.yml');
     }
 
     private function fixture(): string
     {
-        $root = sys_get_temp_dir().'/inspecting-semgrep-cli-'.bin2hex(random_bytes(8));
-        self::assertTrue(mkdir($root.'/src', 0775, true));
-        self::assertNotFalse(file_put_contents($root.'/rules.yml', 'rules: []'));
+        $root = sys_get_temp_dir() . '/inspecting-semgrep-cli-' . bin2hex(random_bytes(8));
+        self::assertTrue(mkdir($root . '/src', 0775, true));
+        self::assertNotFalse(file_put_contents($root . '/rules.yml', 'rules: []'));
         return $root;
     }
 
@@ -142,16 +142,16 @@ final class EngineSemgrepCliTest extends TestCase
     {
         $output = json_encode($json, JSON_THROW_ON_ERROR);
         self::assertNotFalse(file_put_contents(
-            $root.'/scan',
-            '<?php echo '.var_export($output, true).'; exit('.$exitCode.');',
+            $root . '/scan',
+            '<?php echo ' . var_export($output, true) . '; exit(' . $exitCode . ');',
         ));
     }
 
     private function cleanup(string $root): void
     {
-        unlink($root.'/scan');
-        unlink($root.'/rules.yml');
-        rmdir($root.'/src');
+        unlink($root . '/scan');
+        unlink($root . '/rules.yml');
+        rmdir($root . '/src');
         rmdir($root);
     }
 }

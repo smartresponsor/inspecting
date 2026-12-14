@@ -54,7 +54,7 @@ final class AnalyzerJsonNormalizationTest extends TestCase
     {
         $root = $this->fixture();
         try {
-            file_put_contents($root.'/rector.php', '<?php return [];');
+            file_put_contents($root . '/rector.php', '<?php return [];');
             $this->binary($root, 'rector', [
                 'file_diffs' => [
                     ['file' => 'src/Thing.php', 'applied_rectors' => ['RemoveDeadCodeRector', 'TypedPropertyRector']],
@@ -108,7 +108,7 @@ final class AnalyzerJsonNormalizationTest extends TestCase
     {
         $root = $this->fixture();
         try {
-            file_put_contents($root.'/rector.php', '<?php return [];');
+            file_put_contents($root . '/rector.php', '<?php return [];');
             $this->binary($root, 'rector', [
                 'file_diffs' => [
                     null,
@@ -147,7 +147,7 @@ final class AnalyzerJsonNormalizationTest extends TestCase
     {
         $root = $this->fixture();
         try {
-            file_put_contents($root.'/rector.php', '<?php return [];');
+            file_put_contents($root . '/rector.php', '<?php return [];');
             $this->binary($root, 'rector', ['file_diffs' => []], 3);
             $this->expectException(\RuntimeException::class);
             $this->expectExceptionMessage('Rector failed with exit code 3');
@@ -172,17 +172,17 @@ final class AnalyzerJsonNormalizationTest extends TestCase
         $root = $this->fixture();
         try {
             if ('rector' === $name) {
-                self::assertNotFalse(file_put_contents($root.'/rector.php', '<?php return [];'));
+                self::assertNotFalse(file_put_contents($root . '/rector.php', '<?php return [];'));
             }
 
             foreach (['null', '[{"message":"invalid root"}]'] as $output) {
                 self::assertNotFalse(file_put_contents(
-                    $root.'/vendor/bin/'.$name,
-                    '<?php echo '.var_export($output, true).';',
+                    $root . '/vendor/bin/' . $name,
+                    '<?php echo ' . var_export($output, true) . ';',
                 ));
                 try {
                     $analyzer->inspect($root);
-                    self::fail($name.' accepted an invalid JSON root: '.$output);
+                    self::fail($name . ' accepted an invalid JSON root: ' . $output);
                 } catch (\UnexpectedValueException $exception) {
                     self::assertStringContainsString('JSON', $exception->getMessage());
                 }
@@ -194,8 +194,8 @@ final class AnalyzerJsonNormalizationTest extends TestCase
 
     private function fixture(): string
     {
-        $root = sys_get_temp_dir().'/inspecting-json-'.bin2hex(random_bytes(8));
-        self::assertTrue(mkdir($root.'/vendor/bin', 0775, true));
+        $root = sys_get_temp_dir() . '/inspecting-json-' . bin2hex(random_bytes(8));
+        self::assertTrue(mkdir($root . '/vendor/bin', 0775, true));
         return $root;
     }
 
@@ -203,8 +203,8 @@ final class AnalyzerJsonNormalizationTest extends TestCase
     private function binary(string $root, string $name, ?array $payload, int $exitCode = 0): void
     {
         $output = $payload === null ? '{invalid json' : json_encode($payload, JSON_THROW_ON_ERROR);
-        $script = '<?php echo '.var_export($output, true).'; exit('.$exitCode.');';
-        self::assertNotFalse(file_put_contents($root.'/vendor/bin/'.$name, $script));
+        $script = '<?php echo ' . var_export($output, true) . '; exit(' . $exitCode . ');';
+        self::assertNotFalse(file_put_contents($root . '/vendor/bin/' . $name, $script));
     }
 
     private function cleanup(string $root): void

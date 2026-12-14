@@ -44,7 +44,7 @@ final class EngineClassMetricsInspectorTest extends TestCase
 
     private function parse(string $source): Class_
     {
-        $nodes = (new ParserFactory())->createForNewestSupportedVersion()->parse('<?php '.$source);
+        $nodes = (new ParserFactory())->createForNewestSupportedVersion()->parse('<?php ' . $source);
         self::assertNotNull($nodes);
         self::assertInstanceOf(Class_::class, $nodes[0]);
 
