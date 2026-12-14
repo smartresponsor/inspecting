@@ -1,0 +1,11 @@
+{
+  "name": "inspecting-ecmascript-parser",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "typescript": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz"
+  }
+}
