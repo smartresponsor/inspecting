@@ -6,9 +6,13 @@ declare(strict_types=1);
 use App\Inspecting\Analyzer\EnginePhpStanAnalyzer;
 use App\Inspecting\Analyzer\EnginePhpStructureAnalyzer;
 use App\Inspecting\Analyzer\EngineJavaScriptToolingAnalyzer;
+use App\Inspecting\Analyzer\EngineJavaScriptTypedBoundaryAnalyzer;
 use App\Inspecting\Analyzer\EngineTypeScriptToolingAnalyzer;
+use App\Inspecting\Analyzer\EngineTypeScriptTypedBoundaryAnalyzer;
 use App\Inspecting\Analyzer\EnginePythonToolingAnalyzer;
+use App\Inspecting\Analyzer\EnginePythonTypedBoundaryAnalyzer;
 use App\Inspecting\Analyzer\EnginePhpToolingAnalyzer;
+use App\Inspecting\Analyzer\EnginePhpTypedBoundaryAnalyzer;
 use App\Inspecting\Analyzer\EnginePhpExecutableResponsibilityAnalyzer;
 use App\Inspecting\Analyzer\EngineNormativeRepositoryAnalyzer;
 use App\Inspecting\Analyzer\EngineRectorAnalyzer;
@@ -33,9 +37,13 @@ $application->addCommand(new EngineInspectCommand(new EngineInspector([
     new EngineNormativeRepositoryAnalyzer(),
     new EnginePhpStructureAnalyzer(),
     new EngineJavaScriptToolingAnalyzer(),
+    new EngineJavaScriptTypedBoundaryAnalyzer(),
     new EngineTypeScriptToolingAnalyzer(),
+    new EngineTypeScriptTypedBoundaryAnalyzer(),
     new EnginePythonToolingAnalyzer(),
+    new EnginePythonTypedBoundaryAnalyzer(),
     new EnginePhpToolingAnalyzer(),
+    new EnginePhpTypedBoundaryAnalyzer(),
     new EnginePhpExecutableResponsibilityAnalyzer(),
     new EngineRectorAnalyzer(),
     new EngineSemgrepAnalyzer(),

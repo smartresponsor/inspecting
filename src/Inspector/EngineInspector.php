@@ -39,7 +39,10 @@ final readonly class EngineInspector
 
             try {
                 $result = $analyzer->inspect($target);
-            } catch (EngineAnalyzerUnavailable) {
+            } catch (EngineAnalyzerUnavailable $failure) {
+                if ([] !== $selectedAnalyzers) {
+                    $analyzerFailures[$analyzer->name()] = $failure->getMessage();
+                }
                 continue;
             } catch (\Throwable $failure) {
                 $analyzerFailures[$analyzer->name()] = $failure->getMessage();
