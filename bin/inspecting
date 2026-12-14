@@ -14,6 +14,7 @@ use App\Inspecting\Analyzer\EnginePythonTypedBoundaryAnalyzer;
 use App\Inspecting\Analyzer\EnginePhpToolingAnalyzer;
 use App\Inspecting\Analyzer\EnginePhpTypedBoundaryAnalyzer;
 use App\Inspecting\Analyzer\EnginePhpExecutableResponsibilityAnalyzer;
+use App\Inspecting\Analyzer\EnginePhpCompatibilityLifecycleAnalyzer;
 use App\Inspecting\Analyzer\EngineNormativeRepositoryAnalyzer;
 use App\Inspecting\Analyzer\EngineRectorAnalyzer;
 use App\Inspecting\Analyzer\EngineSemgrepAnalyzer;
@@ -45,6 +46,7 @@ $application->addCommand(new EngineInspectCommand(new EngineInspector([
     new EnginePhpToolingAnalyzer(),
     new EnginePhpTypedBoundaryAnalyzer(),
     new EnginePhpExecutableResponsibilityAnalyzer(),
+    new EnginePhpCompatibilityLifecycleAnalyzer(),
     new EngineRectorAnalyzer(),
     new EngineSemgrepAnalyzer(),
 ])));

@@ -90,3 +90,18 @@ PHP preserves the old public array/mixed return text heuristic; Python AST,
 TS annotations and JS JSDoc preserve the previous explicit signature
 candidates. Broad types alone do not prove violations. Missing annotations,
 type checking and arbitrary alias resolution are outside this contour.
+
+
+## Compatibility lifecycle inspection
+
+Select `php-compatibility-lifecycle` to review PHP source filenames under
+src/ that contain Legacy, Compatibility, Compat or Alias. The former
+Canon016 detector is preserved: filenames are case-sensitive; the
+case-insensitive source markers @deprecated, compatibility[-_ ]lifecycle
+and removal[-_ ]condition suppress the candidate. A marker is not evidence
+that a lifecycle is complete, and a name is not proof of a compatibility
+surface. Findings suggest review of purpose, owner, status and removal
+conditions or intentional long-term support. Missing or empty src is
+allowed; invalid inventory and unreadable or oversized candidate source
+produce analyzer failures. No target source is executed. This is the
+legacy PHP contour only, not a cross-language lifecycle contract.
