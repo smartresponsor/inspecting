@@ -22,6 +22,9 @@ final class EnginePhpExecutableResponsibilityAnalyzerTest extends TestCase
     {
         $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($this->root, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST);
         foreach ($iterator as $entry) {
+            if (!$entry instanceof \SplFileInfo) {
+                continue;
+            }
             if ($entry->isDir() && !$entry->isLink()) {
                 rmdir($entry->getPathname());
             } else {
