@@ -67,3 +67,26 @@ inspection when selected files exist. Missing parser, malformed Python
 or ECMAScript source or invalid inventory is an analyzer failure, not a
 clean report. Findings are candidates only: no runtime dependency graph
 or function-only runtime classification is claimed. No Gating runtime dependency.
+
+
+## Internal typed-boundary inspection
+
+Select php-typed-boundary, python-typed-boundary, typescript-typed-boundary
+or javascript-typed-boundary. Configure the target's tracked-capable
+`.inspecting-typed-boundary.json` explicitly, for example:
+
+```json
+{"php":["src/Service"],"python":["src/app/service"],"typescript":["src/service"],"javascript":["src/service"]}
+```
+
+Include only applicable languages and actual internal roots. PHP legacy
+role names such as Service map to src/Service. Other language roots are
+copied as repository-relative paths from the corresponding old profile
+fields. Absent configuration/language is unavailable, not proof of typed
+contracts. Explicitly selected unavailable analyzers make the report incomplete;
+implicit discovery still skips unavailable analyzers. Configured invalid/empty scope and parser failures are analyzer
+errors. No automatic inference of internal scope; no target code execution.
+PHP preserves the old public array/mixed return text heuristic; Python AST,
+TS annotations and JS JSDoc preserve the previous explicit signature
+candidates. Broad types alone do not prove violations. Missing annotations,
+type checking and arbitrary alias resolution are outside this contour.
