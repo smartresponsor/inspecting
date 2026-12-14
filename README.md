@@ -107,3 +107,21 @@ produce analyzer failures. No target source is executed. This is the
 legacy PHP contour only, not a cross-language lifecycle contract.
 
 See [Industry quality review guidance](INDUSTRY_QUALITY_GUIDANCE.md) for the owner-classified former Canon012/014/015/016 topics. These are Inspecting quality concerns, not active platform Canons. Existing analyzers and limitations are unchanged.
+
+## Failure and coverage quality analyzers
+
+Select php-silent-failure, python-silent-failure, typescript-silent-failure,
+javascript-silent-failure, php-placeholder, phpdoc-coverage,
+php-test-coverage or behavioral-ui-coverage. Non-PHP failure analyzers use
+explicit target configuration in `.inspecting-source-roots.json`, e.g.
+`{"python":["src/app"],"typescript":["src/service"],"javascript":["src/service"]}`.
+Migrate the applicable old source-root lists; absent language scope is
+unavailable, invalid configured scope is an analyzer error. PHP source
+scope remains src/. Existing parser provisioning requirements apply.
+
+Coverage analyzers read persistent PHPUnit text summaries and
+`var/coverage/behavioral-ui.json`; they do not run producer scripts.
+They expose assessment (meets-target, review, incomplete, not-applicable)
+and measured counters/percentages where available. See
+[quality guidance](INDUSTRY_QUALITY_GUIDANCE.md). Findings do not certify
+architecture compliance or replace the native test runner.
