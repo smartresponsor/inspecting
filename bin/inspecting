@@ -5,6 +5,14 @@ declare(strict_types=1);
 
 use App\Inspecting\Analyzer\EnginePhpStanAnalyzer;
 use App\Inspecting\Analyzer\EnginePhpStructureAnalyzer;
+use App\Inspecting\Analyzer\EngineBehavioralUiCoverageAnalyzer;
+use App\Inspecting\Analyzer\EnginePhpTestCoverageAnalyzer;
+use App\Inspecting\Analyzer\EnginePhpDocCoverageAnalyzer;
+use App\Inspecting\Analyzer\EnginePhpPlaceholderAnalyzer;
+use App\Inspecting\Analyzer\EngineJavaScriptSilentFailureAnalyzer;
+use App\Inspecting\Analyzer\EngineTypeScriptSilentFailureAnalyzer;
+use App\Inspecting\Analyzer\EnginePythonSilentFailureAnalyzer;
+use App\Inspecting\Analyzer\EnginePhpSilentFailureAnalyzer;
 use App\Inspecting\Analyzer\EngineJavaScriptToolingAnalyzer;
 use App\Inspecting\Analyzer\EngineJavaScriptTypedBoundaryAnalyzer;
 use App\Inspecting\Analyzer\EngineTypeScriptToolingAnalyzer;
@@ -37,6 +45,14 @@ $application->addCommand(new EngineInspectCommand(new EngineInspector([
     new EnginePhpStanAnalyzer(),
     new EngineNormativeRepositoryAnalyzer(),
     new EnginePhpStructureAnalyzer(),
+    new EngineBehavioralUiCoverageAnalyzer(),
+    new EnginePhpTestCoverageAnalyzer(),
+    new EnginePhpDocCoverageAnalyzer(),
+    new EnginePhpPlaceholderAnalyzer(),
+    new EngineJavaScriptSilentFailureAnalyzer(),
+    new EngineTypeScriptSilentFailureAnalyzer(),
+    new EnginePythonSilentFailureAnalyzer(),
+    new EnginePhpSilentFailureAnalyzer(),
     new EngineJavaScriptToolingAnalyzer(),
     new EngineJavaScriptTypedBoundaryAnalyzer(),
     new EngineTypeScriptToolingAnalyzer(),
