@@ -125,3 +125,12 @@ They expose assessment (meets-target, review, incomplete, not-applicable)
 and measured counters/percentages where available. See
 [quality guidance](INDUSTRY_QUALITY_GUIDANCE.md). Findings do not certify
 architecture compliance or replace the native test runner.
+
+
+## Stack quality configuration analyzers
+
+Select php-quality-tooling, gitignore-baseline, symfony-container-reuse,
+php-test-tooling or behavioral-ui-test-tooling. They report quality
+configuration evidence without installing dependencies, invoking target
+scripts or booting a runtime. See [quality guidance](INDUSTRY_QUALITY_GUIDANCE.md)
+and the preserved [external verification contract](EXTERNAL_VERIFICATION_CONTRACT.md).

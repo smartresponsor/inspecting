@@ -5,6 +5,11 @@ declare(strict_types=1);
 
 use App\Inspecting\Analyzer\EnginePhpStanAnalyzer;
 use App\Inspecting\Analyzer\EnginePhpStructureAnalyzer;
+use App\Inspecting\Analyzer\EngineBehavioralUiTestToolingAnalyzer;
+use App\Inspecting\Analyzer\EnginePhpTestToolingAnalyzer;
+use App\Inspecting\Analyzer\EngineSymfonyContainerReuseAnalyzer;
+use App\Inspecting\Analyzer\EngineGitignoreBaselineAnalyzer;
+use App\Inspecting\Analyzer\EnginePhpQualityToolingAnalyzer;
 use App\Inspecting\Analyzer\EngineBehavioralUiCoverageAnalyzer;
 use App\Inspecting\Analyzer\EnginePhpTestCoverageAnalyzer;
 use App\Inspecting\Analyzer\EnginePhpDocCoverageAnalyzer;
@@ -45,6 +50,11 @@ $application->addCommand(new EngineInspectCommand(new EngineInspector([
     new EnginePhpStanAnalyzer(),
     new EngineNormativeRepositoryAnalyzer(),
     new EnginePhpStructureAnalyzer(),
+    new EngineBehavioralUiTestToolingAnalyzer(),
+    new EnginePhpTestToolingAnalyzer(),
+    new EngineSymfonyContainerReuseAnalyzer(),
+    new EngineGitignoreBaselineAnalyzer(),
+    new EnginePhpQualityToolingAnalyzer(),
     new EngineBehavioralUiCoverageAnalyzer(),
     new EnginePhpTestCoverageAnalyzer(),
     new EnginePhpDocCoverageAnalyzer(),
