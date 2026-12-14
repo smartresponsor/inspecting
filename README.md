@@ -32,3 +32,17 @@ Inspecting will orchestrate and normalize evidence from analyzers such as:
 - SonarQube Community when available
 - Qodana as an optional milestone calibration source
 
+
+
+## Executable responsibility inspection
+
+The independent `php-executable-responsibility` analyzer reports file-size
+outliers under src/Command, src/Runner, src/Handler and src/Invoker. The
+default review threshold is 650 physical lines; library callers may inject
+a positive threshold using the analyzer constructor. Size is a review
+signal, not proof of multiple responsibilities. The finding records the
+location, actual size, threshold, technical role and legacy Canon014
+provenance. It never executes consumer code or invokes Gating. The legacy
+Gating detector remains until destination qualification and coordinated cutover.
+
+Run: `php bin/inspecting inspect . --analyzer=php-executable-responsibility`.
